@@ -67,6 +67,37 @@ function calling(array $functions): array
     return array_keys(array_filter(sources(), static fn (array $source): bool => array_intersect($source['calls'], $functions) !== []));
 }
 
+/**
+ * The PHP files of the sources, sorted: type-coverage 4 detects the directories, 5 the files.
+ *
+ * @param  array<int, string|false>  $sources
+ * @return list<string>
+ */
+function typedFiles(array $sources): array
+{
+    $files = [];
+
+    foreach ($sources as $source) {
+        if (is_file((string) $source)) {
+            $files[] = (string) $source;
+
+            continue;
+        }
+
+        foreach (new RecursiveIteratorIterator(new RecursiveDirectoryIterator((string) $source, FilesystemIterator::SKIP_DOTS)) as $file) {
+            assert($file instanceof SplFileInfo);
+
+            if ($file->getExtension() === 'php') {
+                $files[] = $file->getPathname();
+            }
+        }
+    }
+
+    sort($files);
+
+    return $files;
+}
+
 it('decompresses nothing in PHP', function (): void {
     $strings = array_merge(...array_column(sources(), 'strings'));
 
@@ -131,21 +162,13 @@ it('checks the types of each source directory and of tests', function (): void {
     // As the plugin does: the first `--configuration=`, read by its own detector. `-c` and the
     // long option with a space fall back to phpunit.xml without a word.
     $option = current(array_filter(explode(' ', $composer['scripts']['test:type-coverage']), static fn (string $argument): bool => str_starts_with($argument, '--configuration=')));
-    $directories = ConfigurationSourceDetector::detect([(string) $option]);
-    $files = [];
-
-    foreach ($directories as $directory) {
-        foreach (new RecursiveIteratorIterator(new RecursiveDirectoryIterator($directory, FilesystemIterator::SKIP_DOTS)) as $file) {
-            assert($file instanceof SplFileInfo);
-            $files[] = $file->getPathname();
-        }
-    }
+    $checked = typedFiles(ConfigurationSourceDetector::detect([(string) $option]));
 
     // The plugin skips each file that contains this text.
-    $skipped = array_values(array_filter($files, static fn (string $file): bool => str_contains((string) file_get_contents($file), 'trait'.' ')));
+    $skipped = array_values(array_filter($checked, static fn (string $file): bool => str_contains((string) file_get_contents($file), 'trait'.' ')));
 
     expect($option)->toBe('--configuration=type-coverage.xml')
-        ->and($directories)->toBe([...ConfigurationSourceDetector::detect([]), realpath($root.'/tests')])
+        ->and($checked)->toBe(typedFiles([...ConfigurationSourceDetector::detect([]), realpath($root.'/tests')]))
         ->and($skipped)->toBe([]);
 });
 
