@@ -1,0 +1,14 @@
+{
+    "$schema": "https://context7.com/schema/context7.json",
+    "projectTitle": "safe-unzip",
+    "description": "Safe ZIP extraction for PHP: checks each archive against a strict allow list before it writes a byte, and refuses Zip Slip, overlapping zip bombs and symbolic links.",
+    "folders": [],
+    "excludeFolders": [".github", "demo", "docker", "tests", "vendor"],
+    "excludeFiles": ["CHANGELOG.md"],
+    "rules": [
+        "Install the system's Info-ZIP unzip package first (apt-get install unzip, apk add unzip), then composer require sorge-it/safe-unzip; it needs UnZip 6.00 and ZipInfo 3.00 on Linux or macOS, not ext-zip.",
+        "Import SorgeIt\\SafeUnzip\\ZipArchive as SafeZipArchive; without that use line, new ZipArchive is the class of ext-zip and extracts without any check.",
+        "open(), extractTo() and close() return true or throw; extractTo() extracts the whole archive only, into a new, empty directory that only your process can write to.",
+        "Catch SorgeIt\\SafeUnzip\\Exception\\RefusedException and read $exception->reason; do not call close() in a finally block, as close() after a failed open() throws ValueError."
+    ]
+}
