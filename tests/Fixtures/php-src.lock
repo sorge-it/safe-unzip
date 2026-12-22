@@ -1,4 +1,4 @@
-# php-src ext/zip/tests at eefa52a5b3b8a60b9cfa893b04478066b600aa3f (2026-10-26): blob and name of each file
+# php-src ext/zip/tests at cca7f64744458fa7d75eb80c10f0a105a9c05a5f (2026-12-22): blob and name of each file
 c80536648060dd89779e871161481eb7d29384fe  001.phpt
 c7e4ede8446dfdd4636c5c54a64a22824e992d89  ZipArchive_bailout.phpt
 852a7ebf53f35d0ac49fdde4f2a89b98d320db7f  ZipArchive_closeString_basic.phpt
@@ -92,6 +92,7 @@ ff37b6233e5a364148d9e026c8f5dd29ef8d2272  gh23276_progress_callback.phpt
 233a5a2666f57c2efd2ea318c690f6d82d1b5646  gh23899.phpt
 1e86ce5be82df0b3afd5bb427cf8dfff5740895e  gh23899_conversion.phpt
 04a33f1509860e830036a7731c98342acd870d4e  gh23899_destructor.phpt
+51b297251ece88392f99e3758e2d0fa748ac8124  gh25360.phpt
 e8d173ba9b204eeb9a6251e210a4e936faa033fb  oo_add_encoding.phpt
 fa2e874b50cbd122a196cc7e62ef70f9223eaaf5  oo_add_from_string.phpt
 149118dafd10fca04736d17cb43f4cf99b14826a  oo_addemptydir.phpt
